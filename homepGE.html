@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="stylesheet" href="https://jsdelivr.net">
+    <title>Jtech Homepage</title>
+    <style>
+        /* Ensures the hero wrapper takes up full viewport space */
+        .hero-section{
+            position:relative;
+            height:85vh;
+            min-height:500px;
+            overflow: hidden;
+        }
+        /* Forces carousel images to fill the background completely */
+        .hero-carousel .carousel-inner,
+        .hero-carousel .carousel-item{
+            height:100%;
+            width:100%;
+        }
+        .hero-carousel .carousel-item img{
+            object-fit:cover;
+            height:100%;
+            width:100%;
+        }
+        /* Dark tint layer so your white text stays readable over bright photos*/
+        .hero-overlay{
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:linear-gradient(to right,rgba(15,23,42,0.9),rgba(15,23,42,0.4));
+            z-index:1;
+        }
+        /* Places the foreground text perfectly above the images */
+        .hero-content{
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            z-index:2;
+        }
+        /* Adjusts dot indicator position to fit modern UI spaces */
+        .carousel-indicators [data-bs-target]{
+            width:12px;
+            height:12px;
+            border-radius:50%;
+            margin:0 4px;
+        }
+
+        /* service card design */
+        .Jtech-service-card{
+            transition:transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .Jtech-service-card:hover{
+            transform:translateY(-6px);
+            box-shadow:0 10px 20px rgba(0,0,0,0.12) !important;
+        }
+        /* create the smooth image zoom interaction */
+        .Jtech-service-card img{
+            transition:transform 0.5s ease;
+        }
+        .Jtech-service-card:hover img{
+            transform:scale(1.06);
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <!--Brand Logo-->
+            <a class="navbar-brand fw-bold" href="#">JTech</a>
+
+            <!--Mobile Hamburger Menu Button-->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" arial-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!--Collapsible Wrapper for Links-->
+            <div class="navbar-collapse collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+                    <!-- Dropdown List Item-->
+                     <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <ul class="dropdown-menu shadow" arial-labelledby="servicesDropdown">
+                            <li><a class="dropdown-item" href="#">Web Development</a></li>
+                            <li><a class="dropdown-item" href="#">UI/UX Design</a></li>
+                            <li><a class="dropdown-item" href="#">Digital Marketing</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Custom Solutions</a></li>
+                        </ul>
+                     </li>
+                   
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                </ul>
+
+                <!--Action Button (right aligned)-->
+                <div class="d-flex">
+                    <a href="#" class="btn btn-primary btn-sm px-3 rounded-pill fw-semibold">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section Marine-->
+<section class="hero-section">
+
+    <!--Background photo swiper-->
+    <div id="heroSlider" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel" data-bs-interval="5000">
+        
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" class="d-block w-100" alt="Software Development">
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" class="d-block w-100" alt="Graphic Design">
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" class="d-block w-100" alt="Cyber Cafe Services">
+            </div>
+        </div>
+
+        <!-- Carousel Indicators -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+    </div>
+
+    <!--Dark overlay Layer-->
+    <div class="hero-overlay"></div>
+
+    <!--Foreground Text & Interactive Content-->
+    <div class="hero-content d-flex align-items-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7 text-white">
+                    <span class="badge bg-primary px-3 py-2 rounded-pill mb-3 fw-bold text-uppercase tracking-wider">Jtech Solutions</span>
+                    <h1 class="display-3 fw-bold mb-3 lh-sm">Smart Systems & Design Built for Scaling</h1>
+                    <p class="lead mb-4 opacity-90">From entreprise system development and mobile applications to branding,modern print design, and seamless e-goverment cyber cafe portal services.</p>
+
+                    <!--Main Call to Actiona-->
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#" class="btn btn-primary btn-lg px-4 py-3 fw-bold rounded-3">Explore Our Services</a>
+                        <a href="#" class="btn btn-outline-light btn-lg px-4 py-3 fw-semibold rounded-3">Get a Quote</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!--Services Grid Section with Top Images-->
+<section class="py-5 bg-white" id="services">
+    <div class="container py-4">
+
+        <!--Section Title and subheading-->
+        <div class="text-center mx-auto mb-5" style="max-width:700px;">
+            <span class="text-primary fw-bold text-uppercase small tracking-wider">What We Excel At </span>
+            <h2 class="display-5 fw-bold text-dark mt-2 mb-2 mb-3">Our Specialized Services</h2>
+            <p class="text-muted lead fs-6">Jtech delivers robust technological builds alongside innovative design solutions.Explore Our Core Operational frameworks below.</p>
+        </div>
+
+        <!--  Responsive Grid Rows-->
+          <div class="row g-4 justify-content-center">
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden Jtech-service-card">
+                   <!--Square Image Container--> 
+                   <div class="ratio ratio-1x1 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" class="card-img-top object-fit-cover" alt="Web Development">
+                   </div>
+                   <!--card body-->
+                   <div class="card-body p-4">
+                    <h4 class="fw-bold text-dark mb-2">Web Development</h4>
+                    <p class="text-muted">Custom web applications built with the latest technologies for a seamless user experience.</p>
+
+                   </div>
+                </div>
+            </div>
+
+            <!--Service 2: Mobile Applications-->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden Jtech-service-card">
+                   <!--Square Image Container-->
+                     <div class="ratio ratio-1x1 overflow-hidden">
+                      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" class="card-img-top object-fit-cover" alt="Mobile Applications">
+
+                </div>
+                
+                   <!--card body-->
+                   <div class="card-body p-4">
+                    <h4 class="fw-bold text-dark mb-2">Mobile Applications</h4>
+                    <p class="text-muted">Intuitive mobile apps for iOS and Android platforms, designed to engage users effectively.</p>
+
+                   </div>
+            </div>
+          </div>
+          <!--Service 3: UI/UX Design-->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden Jtech-service-card">
+                   <!--Square Image Container-->
+                     <div class="ratio ratio-1x1 overflow-hidden">
+                      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" class="card-img-top object-fit-cover" alt="UI/UX Design">
+
+                </div>
+                
+                   <!--card body-->
+                   <div class="card-body p-4">
+                    <h4 class="fw-bold text-dark mb-2">UI/UX Design</h4>
+                    <p class="text-muted">Crafting visually appealing and user-friendly interfaces that enhance user satisfaction.</p>
+
+                   </div>
+            </div>
+    </div>
+    <!--Service 4: system Development and Design-->
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden Jtech-service-card">
+            <!--Square Image Container-->
+            <div class="ratio ratio-1x1 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" class="card-img-top object-fit-cover" alt="System Development and Design">
+            </div>
+            
+            <!--card body-->
+            <div class="card-body p-4">
+                <h4 class="fw-bold text-dark mb-2">System Development and Design</h4>
+                <p class="text-muted">Designing and developing robust, scalable systems that meet business requirements.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!--Content spacer just to demostarte layout placement-->
+    <div class="container my-5 text-center">
+        <h2>Header Navigation Loaded</h2>
+        <p class="text-muted">Resize your browser window to demostrate Layout placement</p>
+    </div>
+
+     <!-- CRITICAL: Bootstrap Bundle Script (Includes Popper.js for Dropdowns to trigger properly) -->
+    <!-- End of Exact Footer Design -->
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+</html>
